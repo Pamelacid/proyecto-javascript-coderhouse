@@ -1,113 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitBuild - Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- comment
-  <style>
-    body {
-      background-color: white;
-      color: black;
-      transition: all 0.5s ease; /* animación suave */
-    }
-    body.modo-oscuro {
-      background-color: #121212;
-      color: white;
-    }
-  </style> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Life</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <!-- Header -->
-  <header class="header">
-    <div class="logo">FIT<span>BUILD</span></div>
-    <button class="menu-btn" id="menu-btn">☰</button>
-      <nav class="nav" id="nav">
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#proyectos">Alumnos</a></li>
-            <li><a href="#contacto">Ajustes</a></li>
-             <li><a href="#contacto">Crear pautas</a></li>
-        </ul>
-     </nav>
-  </header>
-  
-    <!-- <div class="logo">FIT<span>BUILD</span></div>
-    <button class="menu-btn" id="menu-btn">☰</button>
-    <nav class="nav" id="nav">
+  <header>
+    <div class="logo">beauty life</div>
+    <nav>
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Alumnos</a></li>
-        <li><a href="#">Ajustes</a></li>
-        <li><a href="#">Crear Pauta</a></li>
+        <li>Inicio</li>
+        <li>Black Friday</li>
+        <li>Marcas</li>
+        <li>Coloración</li>
+        <li>Cuidado</li>
+        <li>Styling</li>
+        <li>Piel</li>
       </ul>
     </nav>
+    <div class="perfil">Mi Cuenta | Carrito</div>
+  </header>
 
+  <!-- Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>¡Último día! Hasta 70% OFF</h1>
+        <p>Un black para brillar. Promos hasta hoy.</p>
+        <a href="#" class="btn">Comprar ahora</a>
+      </div>
 
-  <!-- Bienvenida 
-  <h2>Página con detector de inactividad</h2>
-  <p>Si pasan 15 minutos sin moverte, la página cambiará al modo oscuro automáticamente.</p> -->
-  <section class="welcome">
-    <div>
-      <h2>Bienvenido coach <span class="highlight">Alan Figueroa</span></h2>
-      <button>"logo"</button>
-    </div>
-    <div class="illustration">
-      <img src="//" alt="Ilustración" />
+      <img src="https://via.placeholder.com/350x450/ff77cc/ffffff?text=Modelo+Promo" alt="">
     </div>
   </section>
 
-  <!-- Métricas -->
-  <section class="metrics">
-    <div class="card blue">
-      <h3>3</h3>
-      <p>Total Alumnos</p>
+  <!-- Categorias -->
+  <section class="categories">
+    <div class="cat-box">
+      <img src="https://via.placeholder.com/140" alt="">
+      <p>Coloración</p>
     </div>
-    <div class="card orange">
-      <h3>1</h3>
-      <p>Alumnos Activos</p>
+
+    <div class="cat-box">
+      <img src="https://via.placeholder.com/140" alt="">
+      <p>Cuidado</p>
     </div>
-    <div class="card darkblue">
-      <h3>2</h3>
-      <p>Alumnos Inactivos</p>
+
+    <div class="cat-box">
+      <img src="https://via.placeholder.com/140" alt="">
+      <p>Eléctricos</p>
+    </div>
+
+    <div class="cat-box">
+      <img src="https://via.placeholder.com/140" alt="">
+      <p>Styling</p>
     </div>
   </section>
 
-  <!-- Pautas creadas -->
-  <section class="pautas">
-    <h3>Pautas Creadas</h3>
-    <hr>
-    <div class="calendar">
-      <h4>June 2022</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
-            <th>Thu</th><th>Fri</th><th>Sat</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td>
-          </tr>
-          <tr>
-            <td>5</td><td class="active">6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
-          </tr>
-          <tr>
-            <td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td>
-          </tr>
-          <tr>
-            <td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td>
-          </tr>
-          <tr>
-            <td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td><td></td>
-          </tr>
-        </tbody>
-      </table>
+  <!-- Productos destacados -->
+  <section class="products">
+    <h2>Productos Destacados</h2>
+
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://via.placeholder.com/250" />
+        <h3>Producto 1</h3>
+        <p class="description">Descripción breve del producto.</p>
+        <p class="price">$12.990</p>
+        <button class="btn-buy">Comprar</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://via.placeholder.com/250" />
+        <h3>Producto 2</h3>
+        <p class="description">Descripción breve del producto.</p>
+        <p class="price">$15.990</p>
+        <button class="btn-buy">Comprar</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://via.placeholder.com/250" />
+        <h3>Producto 3</h3>
+        <p class="description">Descripción breve del producto.</p>
+        <p class="price">$9.990</p>
+        <button class="btn-buy">Comprar</button>
+      </div>
     </div>
   </section>
-
-  <script src="script.js"></script>
 </body>
 </html>
