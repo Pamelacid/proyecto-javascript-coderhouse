@@ -1,20 +1,35 @@
-import { useState } from 'react'
+import React, { useState } from 'react';
 
-const ItemCount = () => {
-  const [count, setCount] = useState(1)
+const ItemCount = ({ stock, initial, onAdd }) => {
+    const [count, setCount] = useState(initial);
 
-  return (
-    <div>
-      <button onClick={() => setCount(count - 1)} disabled={count <= 1}>
-        -
-      </button>
-      <span> {count} </span>
-      <button onClick={() => setCount(count + 1)}>
-        +
-      </button>
-      <button>Agregar al carrito</button>
-    </div>
-  )
-}
+    const increment = () => {
+        if (count < stock) {
+            setCount(count + 1);
+        }
+    };
 
-export default ItemCount
+    const decrement = () => {
+        if (count > 1) {
+            setCount(count - 1);
+        }
+    };
+
+    return (
+        <div style={{ marginBottom: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                <button onClick={decrement} style={{ padding: '5px 15px' }}>-</button>
+                <span style={{ fontSize: '20px' }}>{count}</span>
+                <button onClick={increment} style={{ padding: '5px 15px' }}>+</button>
+            </div>
+            <button 
+                onClick={() => onAdd(count)} 
+                style={{ backgroundColor: '#007bff', color: 'white', padding: '10px 20px', border: 'none', cursor: 'pointer' }}
+            >
+                Agregar al carrito
+            </button>
+        </div>
+    );
+};
+
+export default ItemCount;

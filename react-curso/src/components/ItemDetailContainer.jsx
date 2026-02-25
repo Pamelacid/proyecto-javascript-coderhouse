@@ -1,33 +1,36 @@
-import ItemDetail from "./ItemDetail"
-import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import ItemDetail from './ItemDetail';
 
 const products = [
-  { id: 1, name: "Zapatillas Running", description: "Ideales para correr" },
-  { id: 2, name: "Zapatillas Training", description: "Para entrenamientos" },
-  { id: 3, name: "Polera Deportiva", description: "Transpirable" },
-  { id: 4, name: "Mancuernas", description: "Entrena fuerza" }
-]
+  { id: 1, name: "Zapatillas Running", category: "zapatillas", price: 100, img: "https://placehold.co/400" },
+  { id: 2, name: "Zapatillas Training", category: "zapatillas", price: 120, img: "https://placehold.co/400" },
+  { id: 3, name: "Polera Deportiva", category: "ropa", price: 50, img: "https://placehold.co/400" },
+  { id: 4, name: "Mancuernas", category: "accesorios", price: 80, img: "https://placehold.co/400" }
+];
 
-function ItemDetailContainer() {
-  const { itemId } = useParams()
-  const [item, setItem] = useState(null)
+const ItemDetailContainer = () => {
+  const [item, setItem] = useState(null);
+  const { id } = useParams();
 
   useEffect(() => {
-    const getItem = new Promise((resolve) => {
-      setTimeout(() => {
-        resolve(products.find(p => p.id === Number(itemId)))
-      }, 800)
-    })
+    // Buscamos directamente sin promesas para probar
+    const productFound = products.find((p) => String(p.id) === String(id));
+    setItem(productFound);
+  }, [id]);
 
-    getItem.then(res => setItem(res))
-  }, [itemId])
+  // Si después de buscar no hay nada, avisamos qué ID está llegando
+  if (!item) {
+    return (
+      <div style={{ padding: "50px", textAlign: "center" }}>
+        <h2>No se encontró el producto</h2>
+        <p>Estás intentando ver el ID: <strong>{id}</strong></p>
+        <a href="/">Volver al inicio</a>
+      </div>
+    );
+  }
 
-  if (!item) return <p>Cargando...</p>
-  
-  return (
-  <ItemDetail item={item} />
-)
-}
+  return <ItemDetail item={item} />;
+};
 
-export default ItemDetailContainer
+export default ItemDetailContainer;
