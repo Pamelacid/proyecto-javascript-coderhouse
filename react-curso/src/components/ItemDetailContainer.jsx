@@ -1,3 +1,4 @@
+import ItemDetail from "./ItemDetail"
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 
@@ -23,15 +24,10 @@ function ItemDetailContainer() {
   }, [itemId])
 
   if (!item) return <p>Cargando...</p>
-
+  
   return (
-    <div>
-      <h2>{item.name}</h2>
-      <p>{item.description}</p>
-
-      <button>Agregar al carrito</button>
-    </div>
-  )
+  <ItemDetail item={item} />
+)
 }
 
 export default ItemDetailContainer
